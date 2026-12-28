@@ -1,0 +1,9 @@
+{
+    "ext.ShopNotice.message": ":store へようこそ。ご質問はお電話でどうぞ。",
+    "ext.ShopNotice.ask": ":product について詳しく知りたい方は、お気軽にお問い合わせください。",
+    "ext.ShopNotice.menu": "ショップからのお知らせ",
+    "ext.ShopNotice.field_message": "お知らせの文章（空欄なら標準のあいさつ文）",
+    "ext.ShopNotice.field_tone": "色",
+    "ext.ShopNotice.tone_calm": "おだやか",
+    "ext.ShopNotice.tone_urgent": "緊急"
+}

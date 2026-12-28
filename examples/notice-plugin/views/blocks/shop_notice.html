@@ -1,0 +1,13 @@
+{#- A layout block. The shop owner places it: Layout blocks > type "view" > shop_notice. -#}
+<style>
+.shop-notice { margin: 0; padding: .75rem 1rem; text-align: center; }
+.shop-notice-calm { background: #fef3c7; color: #78350f; }
+.shop-notice-urgent { background: #fee2e2; color: #7f1d1d; }
+.shop-notice img { display: inline; vertical-align: middle; }
+.shop-notice a { color: inherit; font-weight: 600; }
+</style>
+<p class="shop-notice shop-notice-{{ plugin.config.tone }}">
+  <img src="{{ asset('img/bell.svg') }}" alt="" width="20" height="20">
+  {{ plugin.config.message or t('ext.ShopNotice.message', store=store.name) }}
+  {%- if store.phone %} <a href="tel:{{ store.phone }}">{{ store.phone }}</a>{% endif %}
+</p>

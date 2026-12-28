@@ -1,0 +1,40 @@
+{
+    "manifestVersion": 1,
+    "platforms": ["rust"],
+    "tier": "declarative",
+    "configGroup": "Plugins",
+    "configKey": "ShopNotice",
+    "configCode": "ShopNotice",
+    "name": "Shop notice",
+    "version": "1.1.0",
+    "auth": "Your name",
+    "link": "https://example.com",
+    "storeScope": "store",
+    "permissions": ["storefront.blocks", "lang", "admin.menu", "admin.config"],
+    "admin": {
+        "menu": [
+            { "key": "settings", "label": "ext.ShopNotice.menu", "parent": "extension", "order": 90 }
+        ],
+        "config": {
+            "sections": [
+                {
+                    "id": "main",
+                    "title": "ext.ShopNotice.menu",
+                    "fields": [
+                        { "key": "message", "label": "ext.ShopNotice.field_message", "type": "text", "default": "" },
+                        {
+                            "key": "tone",
+                            "label": "ext.ShopNotice.field_tone",
+                            "type": "select",
+                            "default": "calm",
+                            "options": [
+                                { "value": "calm", "label": "ext.ShopNotice.tone_calm" },
+                                { "value": "urgent", "label": "ext.ShopNotice.tone_urgent" }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

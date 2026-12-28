@@ -1,0 +1,150 @@
+openapi: 3.1.0
+info:
+  title: GP247 external service — capability `payment` v1
+  version: "1"
+  description: |
+    Operations an external payment service (P2, manifest `tier: service`) answers for the GP247 platform, and the webhook events it sends back.
+    Transport, signature `v1`, `/manifest`, `/health` and the webhook envelope are the same for every capability: see the page
+    "Outside services" of this documentation.
+
+    Manifest: `capabilities: [{"name": "payment", "version": 1, "features": ["collect", "refund"]}]`. `collect` is required; declare `refund` only when
+    `/payment/refund` works. The platform accepts version N and N-1 of this specification.
+
+    Money: every amount is a positive decimal **string** in the request's currency (ISO 4217, upper case), at most the currency's precision
+    (e.g. `"150000"` VND, `"12.50"` USD). Never a JSON number. The service charges / refunds exactly this amount, or refuses.
+
+    Idempotency: the platform sends `idempotency_key` on every operation and may retry it (new nonce, same body). The service must return the first
+    answer again for a key it has already processed.
+
+    Errors: `4xx` with `{"error": {"code": "...", "message": "..."}}` = the service refuses (not retried, shown to the administrator / payer as a
+    generic failure); `5xx`, timeout (15 s) or bad signature = unavailable (counts against the circuit breaker).
+servers:
+  - url: "{base}"
+    variables:
+      base:
+        default: https://payments.example.com
+        description: Base URL the site owner registered for the service.
+paths:
+  /payment/collect:
+    post:
+      operationId: collect
+      summary: Open a hosted payment session for what is still owed on a payment request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CollectRequest" }
+      responses:
+        "200":
+          description: Session opened; the platform redirects the payer to `redirect_url`.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CollectResponse" }
+        "4XX": { $ref: "#/components/responses/Refused" }
+  /payment/refund:
+    post:
+      operationId: refund
+      summary: Give back all or part of a collection this service made.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefundRequest" }
+      responses:
+        "200":
+          description: Refund accepted (`completed` false when the provider settles it later).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RefundResponse" }
+        "4XX": { $ref: "#/components/responses/Refused" }
+components:
+  responses:
+    Refused:
+      description: The service refuses the operation.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error:
+                type: object
+                required: [code]
+                properties:
+                  code: { type: string, maxLength: 64 }
+                  message: { type: string, maxLength: 500 }
+  schemas:
+    Amount:
+      type: string
+      pattern: "^[0-9]{1,13}(\\.[0-9]{1,4})?$"
+      description: Positive decimal string in `currency`.
+    Currency:
+      type: string
+      pattern: "^[A-Z]{3}$"
+    CollectRequest:
+      type: object
+      required: [request_id, store_id, amount, currency, return_url, idempotency_key]
+      properties:
+        request_id: { type: integer, minimum: 1 }
+        store_id: { type: string, maxLength: 36, description: Store the request belongs to (the service may pick per-store credentials). }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        description: { type: [string, "null"], maxLength: 500 }
+        party_name: { type: [string, "null"], maxLength: 191 }
+        return_url:
+          type: string
+          format: uri
+          description: The payment link page. Send the payer back here after paying or cancelling; it shows the state once the webhook arrives.
+        idempotency_key: { type: string, maxLength: 128 }
+    CollectResponse:
+      type: object
+      required: [redirect_url, session_ref]
+      properties:
+        redirect_url: { type: string, format: uri, pattern: "^https://", maxLength: 2048 }
+        session_ref: { type: string, maxLength: 191, description: Reference of the session (shown to administrators). }
+    RefundRequest:
+      type: object
+      required: [request_id, store_id, collect_ref, amount, currency, idempotency_key]
+      properties:
+        request_id: { type: integer, minimum: 1 }
+        store_id: { type: string, maxLength: 36 }
+        collect_ref: { type: string, maxLength: 191, description: "`gateway_ref` this service sent in `payment.collected`, or the reference of a payment the purpose owner lists as a refund source." }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        idempotency_key: { type: string, maxLength: 128 }
+    RefundResponse:
+      type: object
+      required: [refund_ref, completed]
+      properties:
+        refund_ref: { type: string, maxLength: 191, description: Unique reference of this refund at the provider. }
+        completed: { type: boolean }
+    # Webhook events: body of POST <site>/ext/<configKey>/webhook = {"capability": "payment", "event": <name>, "data": <one of below>}
+    PaymentCollected:
+      description: "Event `payment.collected` — money reached the merchant. Sent once per capture; resending is safe."
+      type: object
+      required: [request_id, gateway_ref, amount, currency]
+      properties:
+        request_id: { type: integer, minimum: 1 }
+        gateway_ref: { type: string, maxLength: 191, description: "Unique reference of the capture (idempotency key of the ledger row). Must be unique across every service of the site: prefix it with your configKey when your references are short counters; a reference already used by other money is refused, not recorded." }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        reference: { type: [string, "null"], maxLength: 191, description: Session reference. }
+        paid_at: { type: [string, "null"], format: date-time }
+    PaymentRefunded:
+      description: "Event `payment.refunded` — a refund of a collection settled (also for refunds made in the provider's own dashboard)."
+      type: object
+      required: [request_id, gateway_ref, collect_ref, amount, currency]
+      properties:
+        request_id: { type: integer, minimum: 1 }
+        gateway_ref: { type: string, maxLength: 191, description: Unique reference of the refund. }
+        collect_ref: { type: string, maxLength: 191, description: "`gateway_ref` of the collection it gives back." }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        paid_at: { type: [string, "null"], format: date-time }
+x-gp247-platform-rules:
+  - The platform records `payment.collected` only for a request whose payment it started with this same service, in the request's currency.
+  - "`payment.refunded` is recorded only against a collection this same service recorded."
+  - Money a service confirms is always recorded, even past the requested amount or after the request was cancelled / expired, with a reconciliation note.
+  - An event the platform cannot match is acknowledged and logged, not retried.
+  - "While a session opened less than an hour ago awaits confirmation, the platform does not open another one for the same request; every service ever asked to collect a request may still confirm its money."
+  - Two refunds of one request never run at the same time on the platform side.

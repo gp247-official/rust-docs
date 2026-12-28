@@ -1,0 +1,13 @@
+{#- The home page: a greeting, then what the shop shows there, such as its newest products. -#}
+{% extends "layout.html" %}
+{% block main %}
+<section class="simple-hero">
+  <h1>{{ store.title }}</h1>
+  {%- if store.description %}<p>{{ store.description }}</p>{% endif %}
+</section>
+{%- if block_data is defined and block_data %}
+{%- for name in block_data|list|sort if name not in placed_blocks %}
+{% include "blocks/" ~ name ~ ".html" ignore missing %}
+{%- endfor %}
+{%- endif %}
+{% endblock %}

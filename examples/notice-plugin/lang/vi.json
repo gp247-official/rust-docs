@@ -1,0 +1,9 @@
+{
+    "ext.ShopNotice.message": "Chào mừng bạn đến :store. Cần hỏi gì, hãy gọi cho chúng tôi.",
+    "ext.ShopNotice.ask": "Muốn biết thêm về :product? Chúng tôi sẵn sàng tư vấn.",
+    "ext.ShopNotice.menu": "Thông báo của cửa hàng",
+    "ext.ShopNotice.field_message": "Nội dung thông báo (để trống: câu chào mặc định)",
+    "ext.ShopNotice.field_tone": "Màu",
+    "ext.ShopNotice.tone_calm": "Nhẹ nhàng",
+    "ext.ShopNotice.tone_urgent": "Khẩn"
+}

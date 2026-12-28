@@ -1,0 +1,4 @@
+.simple-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem; background: var(--simple-primary); color: #fff; }
+.simple-header a { color: inherit; }
+.simple-brand { font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.simple-hero { padding: 3rem 1rem; text-align: center; }

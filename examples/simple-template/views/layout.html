@@ -1,0 +1,38 @@
+{#- The frame of every page. Parts this template does not bring (menu, footer, cart, checkout…) come from S-Cart. -#}
+<!doctype html>
+<html lang="{{ store.locale }}"{% if is_rtl %} dir="rtl"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if seo is defined and seo %}{% include "common/meta_head.html" %}
+{%- else %}
+<title>{% if title is defined and title %}{{ title }} | {% endif %}{{ store.title }}</title>
+{%- endif %}
+<link rel="stylesheet" href="{{ asset('gp247-components.css') }}">
+<link rel="stylesheet" href="{{ asset('css/simple.css') }}">
+<style>:root { --simple-primary: {{ theme.options.primary_color }}; --gp247-color-primary: {{ theme.options.primary_color }}; }</style>
+{% block head %}{% endblock %}
+</head>
+<body class="gp247-body">
+{{ blocks.header }}
+<header class="simple-header">
+  <a class="simple-brand" href="{{ route('front.home') }}">{{ store.name }}</a>
+  {% include "common/menu.html" %}
+  {% include "common/switchers.html" %}
+  {% include "common/visitor.html" %}
+</header>
+{{ blocks.top }}
+<main class="gp247-main">
+  <div class="gp247-container">
+    {% include "common/notice.html" %}
+    {{ blocks.left }}
+    {{ blocks.center }}
+    {% block main %}{% endblock %}
+    {{ blocks.right }}
+  </div>
+</main>
+{{ blocks.bottom }}
+{% include "common/footer.html" %}
+{{ blocks.footer }}
+</body>
+</html>

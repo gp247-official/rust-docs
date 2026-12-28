@@ -1,0 +1,359 @@
+openapi: 3.1.0
+info:
+  title: GP247 Shipping Provider — external service contract
+  version: "1"
+  summary: Operations a GP247 core calls on an external shipping service (P2), and the tracking event the service sends back.
+  description: |
+    Capability `shipping`, specification version **1**. A core accepts version N and N-1.
+
+    Transport, registration, health, signing and limits are common to every capability and are NOT repeated here:
+    see the page "Outside services" of this documentation — `GET <base>/manifest`, `GET <base>/health`,
+    HMAC signature `v1` on every request **and** response (`X-GP247-Service`, `X-GP247-Timestamp`, `X-GP247-Nonce`, `X-GP247-Signature`),
+    https only, no redirects, response ≤ 1 MB, retries only for operations marked idempotent below.
+    Manifest: `capabilities: [{"name": "shipping", "version": 1, "features": [...]}]`. `rates` is always required; declare in `features` only the
+    optional operations that work: `shipments`, `cancel`, `documents`, `tracking`, `webhook` (sends `shipping.tracking`), `cod` (honours `cod_amount`).
+    The admin only offers what is declared (no dead buttons).
+
+    Money is always `{amount, currency}`: `amount` a positive decimal string (no float, no exponent, `.` separator), `currency` ISO-4217.
+    Rates and fees are in the **carrier's** currency; the core converts once.
+    `meta` objects must never carry secrets (tokens, keys).
+
+    Errors: any non-2xx answer, or `{"error": {"code", "message"}}`, is a provider error. `message` is shown to administrators after sanitising;
+    shoppers only see a generic message. Timeouts below are the core's per-call limit (retries included).
+
+    Limits of a quote: at most 20 `rates` and 5 `errors`; the length and range limits are in the schemas. A core may ignore what exceeds them
+    (a rate, an entry, the end of a text) and keep the rest of the answer.
+servers:
+  - url: "{base}"
+    variables:
+      base:
+        default: https://shipping.example.test
+        description: Base URL the site owner registered for the service.
+paths:
+  /shipping/rates:
+    post:
+      operationId: rates
+      summary: Quote every service of the carrier for one request (mandatory operation).
+      description: |
+        Idempotent. Timeout 5 s. A carrier that cannot quote returns `rates = []` and an `errors` entry, not an HTTP error.
+        The core may send empty strings for the shopper's `name`, `phone`, `email`, `line1` and `line2` in `destination`: quote from the area
+        (country, province, district, ward, postcode, `codes`) and do not refuse because they are empty. Booking a shipment sends them in full.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RateRequest" }
+      responses:
+        "200":
+          description: Rates and soft errors
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RateResult" }
+  /shipping/shipments:
+    post:
+      operationId: createShipment
+      summary: Book a shipment (operation `shipments`).
+      description: |
+        NOT retried by the core. Timeout 15 s. The service must use `booking_reference` as the carrier's order reference so a repeated booking
+        returns the existing shipment instead of a second one (carrier "order already exists" ⇒ answer with that shipment).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShipmentRequest" }
+      responses:
+        "200":
+          description: Booked shipment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ShipmentResult" }
+  /shipping/shipments/form-fields:
+    get:
+      operationId: shipmentFormFields
+      summary: Carrier-specific fields of the booking form (only with feature `shipments`).
+      description: Idempotent. Timeout 5 s. Values come back in `ShipmentRequest.extra`.
+      responses:
+        "200":
+          description: Fields
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fields: { type: array, items: { $ref: "#/components/schemas/ShipmentField" } }
+                required: [fields]
+  /shipping/shipments/cancel:
+    post:
+      operationId: cancelShipment
+      summary: Cancel a shipment at the carrier (operation `cancel`).
+      description: Idempotent (cancelling a cancelled shipment succeeds). Timeout 10 s. Refusal (already picked up) ⇒ error with the carrier's reason.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShipmentRef" }
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cancelled: { type: boolean, const: true }
+                required: [cancelled]
+  /shipping/shipments/document:
+    post:
+      operationId: shipmentDocument
+      summary: Fetch a shipping document (operation `documents`); the core streams it to the administrator and never stores it.
+      description: Idempotent. Timeout 15 s.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - { $ref: "#/components/schemas/ShipmentRef" }
+                - type: object
+                  properties:
+                    type: { type: string, enum: [label, invoice], default: label }
+      responses:
+        "200":
+          description: Document
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ShippingDocument" }
+  /shipping/shipments/track:
+    post:
+      operationId: trackShipment
+      summary: Current tracking events of a shipment (operation `tracking`) — used by the core's periodic sync and the admin "Sync" button.
+      description: Idempotent. Timeout 10 s.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShipmentRef" }
+      responses:
+        "200":
+          description: Events (any order; the core sorts by occurred_at and de-duplicates)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  events:
+                    type: array
+                    items: { $ref: "#/components/schemas/TrackingEvent" }
+                required: [events]
+webhooks:
+  shipping.tracking:
+    post:
+      summary: Tracking events pushed by the service to the core (operation `webhook`).
+      description: |
+        Sent to `POST <site>/ext/<configKey>/webhook`, signed `v1`, permission `service.webhook` approved. Body
+        `{"capability": "shipping", "event": "tracking", "data": {"events": [...]}}`. The core answers 202 and applies the events from its queue;
+        events are idempotent by (service, tracking_number, provider_status, occurred_at), so re-sending is safe. Events about an unknown
+        tracking number are ignored. Status that moves money (`cod_settled`) must come from a trusted carrier source (signature or re-fetch).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                capability: { type: string, const: shipping }
+                event: { type: string, const: tracking }
+                data:
+                  type: object
+                  properties:
+                    events:
+                      type: array
+                      items: { $ref: "#/components/schemas/TrackingEvent" }
+                  required: [events]
+              required: [capability, event, data]
+      responses:
+        "202": { description: Accepted }
+components:
+  schemas:
+    Money:
+      type: object
+      properties:
+        amount:
+          type: string
+          pattern: "^[0-9]{1,13}(\\.[0-9]{1,4})?$"
+          description: At most 13 integer digits and 4 decimals.
+          examples: ["30000", "12.50"]
+        currency: { type: string, pattern: "^[A-Z]{3}$" }
+      required: [amount, currency]
+    ShippingAddress:
+      type: object
+      description: Names as the shopper or shop wrote them; `codes` carries catalogue codes when the address was picked from an address provider.
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        country: { type: string, description: ISO 3166-1 alpha-2 }
+        province: { type: string, description: City / province name }
+        district: { type: string }
+        ward: { type: string }
+        line1: { type: string }
+        line2: { type: string }
+        postcode: { type: string }
+        email: { type: string }
+        company: { type: string }
+        codes:
+          description: Empty object when unknown. Keys of `components` are set by the address provider (`province`, `ward`, …).
+          type: object
+          properties:
+            provider: { type: string, examples: [AddressVN] }
+            data_version: { type: string }
+            components:
+              type: object
+              additionalProperties: { type: string }
+      required: [name, phone, country, province, district, ward, line1, line2, postcode, email, company]
+    ShippingItem:
+      type: object
+      description: One unit's weight in grams and dimensions in cm, already converted by the core.
+      properties:
+        name: { type: string }
+        qty: { type: integer, minimum: 1 }
+        weight_grams: { type: integer, minimum: 0 }
+        unit_value: { $ref: "#/components/schemas/Money" }
+        sku: { type: string }
+        length_cm: { type: integer, minimum: 0 }
+        width_cm: { type: integer, minimum: 0 }
+        height_cm: { type: integer, minimum: 0 }
+        product_id: { type: string }
+        variant: { type: string, examples: ["Color: Blue, Size: M"] }
+        barcode: { type: string }
+        mpn: { type: string }
+        brand: { type: string }
+        category: { type: string }
+        image_url: { type: string }
+        meta: { type: object }
+      required: [name, qty, weight_grams, unit_value]
+    Parcel:
+      type: object
+      properties:
+        weight_grams: { type: integer, minimum: 0 }
+        length_cm: { type: integer, minimum: 0 }
+        width_cm: { type: integer, minimum: 0 }
+        height_cm: { type: integer, minimum: 0 }
+      required: [weight_grams, length_cm, width_cm, height_cm]
+    RateRequest:
+      type: object
+      properties:
+        store_id: { type: string }
+        origin: { $ref: "#/components/schemas/ShippingAddress" }
+        destination:
+          $ref: "#/components/schemas/ShippingAddress"
+          description: "`name`, `phone`, `email`, `line1` and `line2` may be empty strings (the keys stay present)."
+        items: { type: array, items: { $ref: "#/components/schemas/ShippingItem" } }
+        declared_value: { $ref: "#/components/schemas/Money" }
+        cod_amount:
+          description: Expected cash on delivery, null when the payment method is not COD or not chosen yet.
+          oneOf: [{ $ref: "#/components/schemas/Money" }, { type: "null" }]
+        payment_method: { type: string }
+      required: [store_id, origin, destination, items, declared_value]
+    ShippingRate:
+      type: object
+      properties:
+        service_code: { type: string, pattern: "^[A-Za-z0-9_-]{0,64}$", description: Empty when the carrier has a single service }
+        title: { type: string, maxLength: 120 }
+        amount: { $ref: "#/components/schemas/Money" }
+        eta_min_days: { type: [integer, "null"], maximum: 365, description: Not greater than `eta_max_days` when both are given }
+        eta_max_days: { type: [integer, "null"], maximum: 365 }
+        expires_at:
+          type: [integer, "null"]
+          description: "Unix seconds; null ⇒ quote time + 1800. The core keeps it between the quote time and quote time + 86400: a later value counts as quote time + 86400, an earlier one as already expired."
+        meta: { type: object, description: "No secrets. `image` (URL) is shown next to the rate." }
+      required: [service_code, title, amount]
+    RateResult:
+      type: object
+      properties:
+        rates: { type: array, maxItems: 20, items: { $ref: "#/components/schemas/ShippingRate" } }
+        errors:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            properties:
+              code: { type: string, examples: [origin_missing, address_unsupported] }
+              message: { type: string, maxLength: 200 }
+            required: [code]
+      required: [rates]
+    ShipmentField:
+      type: object
+      description: Carrier-specific field of the booking form.
+      properties:
+        name: { type: string, pattern: "^[a-z][a-z0-9_]{0,63}$" }
+        label: { type: string }
+        type: { type: string, enum: [text, select, checkbox] }
+        required: { type: boolean, default: false }
+        max: { type: integer, default: 255 }
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              value: { type: string }
+              label: { type: string }
+      required: [name, label, type]
+    ShipmentRequest:
+      type: object
+      properties:
+        order_id: { type: string }
+        store_id: { type: string }
+        booking_reference: { type: string, description: "`<order_id>` on the first booking, `<order_id>-<attempt>` after a cancellation" }
+        service_code: { type: string }
+        origin: { $ref: "#/components/schemas/ShippingAddress" }
+        destination: { $ref: "#/components/schemas/ShippingAddress" }
+        items: { type: array, items: { $ref: "#/components/schemas/ShippingItem" } }
+        declared_value: { $ref: "#/components/schemas/Money" }
+        cod_amount: { $ref: "#/components/schemas/Money" }
+        note: { type: string, maxLength: 500 }
+        extra: { type: object, description: Values of `form_fields`, by name }
+        parcel:
+          oneOf: [{ $ref: "#/components/schemas/Parcel" }, { type: "null" }]
+      required: [order_id, store_id, booking_reference, service_code, origin, destination, items, declared_value, cod_amount]
+    ShipmentStatus:
+      type: string
+      enum: [pending, picked_up, in_transit, out_for_delivery, delivery_failed, delivered, returning, returned, cancelled, exception]
+    ShipmentResult:
+      type: object
+      properties:
+        tracking_number: { type: string, minLength: 1 }
+        status: { $ref: "#/components/schemas/ShipmentStatus" }
+        fee: { oneOf: [{ $ref: "#/components/schemas/Money" }, { type: "null" }] }
+        tracking_url: { type: string, description: "http(s) only; anything else is dropped" }
+        provider_reference: { type: string }
+        eta_text: { type: string }
+        meta: { type: object }
+      required: [tracking_number, status]
+    ShipmentRef:
+      type: object
+      properties:
+        tracking_number: { type: string }
+        store_id: { type: string }
+        provider_reference: { type: string }
+      required: [tracking_number, store_id]
+    ShippingDocument:
+      type: object
+      properties:
+        filename: { type: string, default: label.pdf }
+        mime: { type: string, default: application/pdf }
+        content_base64: { type: string }
+      required: [content_base64]
+    TrackingEvent:
+      type: object
+      properties:
+        tracking_number: { type: string }
+        status:
+          description: Normalised status; null ⇒ informational event (timeline only).
+          oneOf: [{ $ref: "#/components/schemas/ShipmentStatus" }, { type: "null" }]
+        provider_status: { type: string, maxLength: 50, description: Carrier's own status code }
+        occurred_at: { type: integer, description: "Unix seconds; 0 ⇒ now" }
+        message: { type: string, maxLength: 500 }
+        cod_settled: { type: boolean, default: false }
+        cod_amount: { oneOf: [{ $ref: "#/components/schemas/Money" }, { type: "null" }] }
+        fee: { oneOf: [{ $ref: "#/components/schemas/Money" }, { type: "null" }] }
+      required: [tracking_number, provider_status, occurred_at]

@@ -1,0 +1,19 @@
+{
+    "manifestVersion": 1,
+    "platforms": ["rust"],
+    "tier": "template",
+    "configGroup": "Templates",
+    "configKey": "SimpleShop",
+    "configCode": "SimpleShop",
+    "name": "Simple shop",
+    "version": "1.0.0",
+    "auth": "Your name",
+    "link": "https://example.com",
+    "jinja": {
+        "dataMap": "1",
+        "screens": ["screen/home"],
+        "options": [
+            { "key": "primary_color", "type": "color", "label": "theme.primary_color", "default": "#0f766e" }
+        ]
+    }
+}

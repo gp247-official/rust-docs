@@ -1,0 +1,9 @@
+{
+    "ext.ShopNotice.message": "Welcome to :store. Questions? Call us.",
+    "ext.ShopNotice.ask": "Want to know more about :product? We are happy to help.",
+    "ext.ShopNotice.menu": "Shop notice",
+    "ext.ShopNotice.field_message": "Text of the notice (empty: the welcome text)",
+    "ext.ShopNotice.field_tone": "Colour",
+    "ext.ShopNotice.tone_calm": "Calm",
+    "ext.ShopNotice.tone_urgent": "Urgent"
+}
