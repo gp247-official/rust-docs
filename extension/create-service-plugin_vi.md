@@ -262,7 +262,8 @@ docker compose exec web s-cart gp247:ext-service-refresh WeightRates
 
 Quyền và `capabilities` không đổi thì bản mới dùng ngay. Có đổi thì phải duyệt lại; trong lúc chờ, bản đã duyệt vẫn chạy.
 
-**Đổi khoá.** Cho dịch vụ dùng khoá mới trước, rồi báo cho cửa hàng ngay sau đó:
+**Đổi khoá.** Cho dịch vụ dùng khoá mới trước, rồi báo cho cửa hàng ngay sau đó. Trong trang quản trị: mở **Tiện ích mở rộng**, tới dòng của dịch vụ, bấm **Đổi khoá**,
+nhập khoá mới và mật khẩu đăng nhập của chính bạn, rồi bấm **Lưu lại**. Hoặc dùng dòng lệnh:
 
 ```sh
 printf '%s\n' "$NEW_SECRET" | docker compose exec -T web \
@@ -272,11 +273,14 @@ printf '%s\n' "$NEW_SECRET" | docker compose exec -T web \
 Cửa hàng thử khoá mới trước khi lưu. Dịch vụ chưa dùng khoá đó thì lệnh báo `service_bad_response` và giữ khoá cũ. Giữa hai bước, phương thức có thể vắng mặt trong
 chốc lát, nên hãy đổi lúc vắng khách.
 
+**Đổi địa chỉ.** Cho dịch vụ chạy ở địa chỉ mới với cùng khoá, rồi bấm **Đổi địa chỉ** ở dòng của dịch vụ. Cửa hàng gọi thử địa chỉ mới trước khi lưu; không đúng dịch vụ đó
+trả lời thì địa chỉ cũ được giữ nguyên.
+
 ## Điều kiện & ràng buộc (hiểu trước khi thao tác)
 
 - **Khoá chung dài 32 tới 255 ký tự**, không có dấu cách và chữ có dấu.
 - **Không đưa khoá vào dòng lệnh**: nó sẽ nằm lại trong lịch sử của terminal. Đưa qua `--stdin` như trên.
-- **Địa chỉ dịch vụ phải là `https://`**, không kèm tên đăng nhập, không chuyển hướng. Địa chỉ nội bộ bị chặn trừ khi bạn cho phép lúc đăng ký.
+- **Địa chỉ dịch vụ phải là `https://`**, không kèm tên đăng nhập, không chuyển hướng. Địa chỉ nội bộ bị chặn trừ khi bạn cho phép lúc đăng ký hoặc lúc đổi địa chỉ.
 - **Câu trả lời tối đa 1 MB.**
 - **Đồng hồ hai máy phải đúng.** Lệch quá 5 phút là mọi yêu cầu bị từ chối.
 

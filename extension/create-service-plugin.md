@@ -264,7 +264,8 @@ docker compose exec web s-cart gp247:ext-service-refresh WeightRates
 
 When the permissions and `capabilities` are the same, the new version is used right away. When they changed, it needs approval again; meanwhile the approved version keeps running.
 
-**A new key.** First let the service use the new key, then tell the shop right after:
+**A new key.** First let the service use the new key, then tell the shop right after. In the admin area: open **Extensions**, find the row of the service, press **Change key**,
+enter the new key and your own sign-in password, then press **Save**. Or use the command line:
 
 ```sh
 printf '%s\n' "$NEW_SECRET" | docker compose exec -T web \
@@ -274,11 +275,14 @@ printf '%s\n' "$NEW_SECRET" | docker compose exec -T web \
 The shop tries the new key before saving it. When the service does not use it yet, the command says `service_bad_response` and the old key stays. Between the two steps the method may be missing for a
 moment, so do this at a quiet time.
 
+**A new address.** Run the service at the new address with the same key, then press **Change address** on the row of the service. The shop calls the new address before saving it; if
+that same service does not answer there, the old address stays.
+
 ## Conditions & Rules (know before you act)
 
 - **The shared key has 32 to 255 characters**, without spaces or accented letters.
 - **Do not put the key in a command line**: it would stay in the history of the terminal. Pass it through `--stdin` as above.
-- **The service address must be `https://`**, without a user name, without redirects. Private addresses are blocked unless you allow them at registration.
+- **The service address must be `https://`**, without a user name, without redirects. Private addresses are blocked unless you allow them at registration or when you change the address.
 - **An answer is at most 1 MB.**
 - **The clocks of both machines must be right.** More than 5 minutes off and every request is refused.
 
