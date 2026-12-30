@@ -34,6 +34,10 @@ Các lệnh dưới đây viết cho Docker, chạy trong `deploy/docker`. Cài 
 2. Ở **Tiện ích mở rộng**, chọn file `.zip` và bấm **Gửi file**.
 3. Bấm **Xem xét**, đọc các quyền, rồi **Duyệt và kích hoạt** hoặc **Từ chối**.
 
+![Ô Tải gói lên với file notice-plugin-1.0.0.zip đã chọn và nút Gửi file](./images/install-extension-upload_vi.png)
+
+![Danh sách tiện ích: Shop notice đang chờ duyệt có nút Xem xét và Từ chối; các dòng dưới là tiện ích đang bật với nút Tắt, Quay về phiên bản trước, Gỡ bỏ](./images/install-extension-list_vi.png)
+
 **Bằng lệnh**, với thư mục gói (hoặc file `.zip`) nằm ở `~/my-extensions`:
 
 ```sh
@@ -150,4 +154,4 @@ Lỗi của dịch vụ ngoài (`service_…`): xem [trang dịch vụ ngoài](.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>

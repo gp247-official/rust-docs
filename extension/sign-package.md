@@ -64,6 +64,8 @@ The commands that create keys and sign need neither a running site nor a network
 2. Paste the `publicKey` value of the file `my-shop.public.json`, then give it a label you will recognise.
 3. Enter your own administrator password and press **Add key**. The site asks for it so that somebody who sits down at your open computer cannot add a key of theirs.
 
+![The form Add key filled in with the public key, a label and the current password; the button Add key is at the right](./images/sign-package-keys_en.png)
+
 **Option 2: with a command**, in the site's `deploy/docker` folder:
 
 ```sh
@@ -145,4 +147,4 @@ When you remove a package and install it again, its saved settings are kept.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>

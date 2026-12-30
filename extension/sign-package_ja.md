@@ -64,6 +64,8 @@ flowchart LR
 2. `my-shop.public.json` の `publicKey` の値を貼り付け、わかりやすいラベルを付けます。
 3. ご自身の管理者パスワードを入力し、**鍵を追加**を押します。開いたままのパソコンを使って、ほかの人が見知らぬ鍵を追加するのを防ぐため、再度パスワードを確認します。
 
+![公開鍵、ラベル、現在のパスワードを入力した「鍵を追加」フォーム。右下に「鍵を追加」ボタン](./images/sign-package-keys_ja.png)
+
 **方法 2：コマンドで登録する**（サイトの `deploy/docker` フォルダーで実行）
 
 ```sh
@@ -144,4 +146,4 @@ docker compose exec web s-cart gp247:ext-key-revoke <key id>
 
 ---
 
-<sub>📅 **最終更新:** 2026-12-29 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-30 · ✍️ **作成者 (Author):** GP247</sub>

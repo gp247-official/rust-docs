@@ -79,7 +79,7 @@ Copy the sample's [layout.html](../examples/simple-template/views/layout.html) a
 | `{% include "common/meta_head.html" %}` | Title, description and data for search engines |
 | `{{ blocks.header }}`, `top`, `left`, `center`, `right`, `bottom`, `footer` | Places for blocks. A block placed at a position you left out does not show |
 | `{% include "common/notice.html" %}` | Messages such as "added to the cart" |
-| `asset('gp247-components.css')` | Basic CSS for the pages you have not made |
+| `asset('gp247-components.css')` | Basic CSS for the pages you have not made. Change colours and corners with the variables at the top of the file, such as `--gp247-color-primary`, `--gp247-radius` |
 
 `{% include %}` takes your file first, and the ready-made one when you have none. To replace the menu, just create `views/common/menu.html` in the package.
 
@@ -124,7 +124,13 @@ The values the shop owner chose are in `theme.options`:
 4. On the same screen, open your theme to change its colour.
 5. Open in turn the home page, a product, the cart, the checkout, the sign-in page and an address that does not exist.
 
-> ⚠️ **Note:** layout blocks are placed per theme. After the switch, the old blocks say "not shown with the current theme"; place them again in **Block layout**.
+![The screen Customize theme: GP247Front is in use; next to it is Simple shop with the button Use for this store](./images/create-template-choose_en.png)
+
+![Customizing Simple shop 1.0.0: the field Primary color with the default #0f766e, and the button Save](./images/create-template-options_en.png)
+
+![The home page with the sample theme: a green bar at the top, the name of the shop in the middle and a row of new products](./images/create-template-result_en.png)
+
+> ⚠️ **Note:** layout blocks are placed per theme. After the switch, the old blocks say "not shown with the current theme"; place them again in **Layout block**.
 
 ## Replace more pages
 
@@ -190,4 +196,4 @@ Every `POST` form must have `{{ csrf_field() }}`. Without it, the form is refuse
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>

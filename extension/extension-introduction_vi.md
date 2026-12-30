@@ -78,4 +78,4 @@ chọn của giao diện.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>

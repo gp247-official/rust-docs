@@ -107,12 +107,16 @@ Các bước này chạy dịch vụ cạnh một site thử cài bằng Docker,
 4. Mở cửa hàng, bỏ một món vào giỏ, đi tới bước giao hàng: có thêm dòng "Standard delivery". Không thấy thì mở màn
    **Vận chuyển** (`/gp247_admin/config/shipping`), xem đã bật giao hàng chưa.
 
+![Bước Giao hàng khi thanh toán: Standard delivery của dịch vụ mẫu, giá 3,50 USD, dự kiến 2–4 ngày, nằm trên phương thức có sẵn](./images/create-service-plugin-checkout_vi.png)
+
 **Đăng ký trong trang quản trị** cũng được:
 
 1. Mở **Tiện ích mở rộng**, tới mục **Đăng ký dịch vụ ngoài**, nhập địa chỉ dịch vụ và khoá chia sẻ.
 2. Nhập mật khẩu đăng nhập của chính bạn. Site hỏi lại vì dịch vụ này nhận dữ liệu của cửa hàng.
 3. Dịch vụ chạy trong mạng nội bộ của máy chủ thì đánh dấu ô tương ứng. Bấm **Đăng ký**.
 4. Dịch vụ hiện trong danh sách bên dưới, kèm năng lực và quyền đang chờ duyệt. Đọc kỹ rồi bấm **Duyệt và kích hoạt**.
+
+![Form Đăng ký dịch vụ ngoài đã điền địa chỉ dịch vụ, khoá chia sẻ và mật khẩu của chính bạn, dưới là ô dịch vụ chạy trong mạng nội bộ và nút Đăng ký](./images/create-service-plugin-register_vi.png)
 
 Nhập sai mật khẩu nhiều lần thì phải chờ: mỗi phút chỉ được thử sáu lần.
 
@@ -304,4 +308,4 @@ trả lời thì địa chỉ cũ được giữ nguyên.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>

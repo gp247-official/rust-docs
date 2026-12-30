@@ -79,7 +79,7 @@ simple-template/
 | `{% include "common/meta_head.html" %}` | タイトル、説明、検索エンジン向けのデータ |
 | `{{ blocks.header }}`、`top`、`left`、`center`、`right`、`bottom`、`footer` | ブロックを置く場所。省いた位置のブロックは表示されません |
 | `{% include "common/notice.html" %}` | 「カートに追加しました」などのメッセージ |
-| `asset('gp247-components.css')` | まだ作っていないページのための基本 CSS |
+| `asset('gp247-components.css')` | まだ作っていないページのための基本 CSS。色や角の丸みは、`--gp247-color-primary` や `--gp247-radius` など、ファイル先頭の変数で変えられます |
 
 `{% include %}` は、まずあなたのファイルを探し、なければ標準のファイルを使います。メニューを差し替えるには、パッケージに `views/common/menu.html` を作るだけです。
 
@@ -123,6 +123,12 @@ simple-template/
 3. **テーマのカスタマイズ**（`/gp247_admin/theme`）を開き、あなたのテーマで**このストアで使用**を押します。
 4. 同じ画面であなたのテーマを開き、色を変えます。
 5. トップページ、商品、カート、チェックアウト、ログイン、存在しないアドレスを順に開いて確認します。
+
+![「テーマのカスタマイズ」画面。使用中の GP247Front の隣に、「このストアで使用」ボタンの付いた Simple shop がある](./images/create-template-choose_ja.png)
+
+![Simple shop 1.0.0 のカスタマイズ。既定値 #0f766e のメインカラー欄と「保存」ボタン](./images/create-template-options_ja.png)
+
+![サンプルテーマのトップページ。上部に緑のバー、中央にショップ名、その下に新着商品が並ぶ](./images/create-template-result_ja.png)
 
 > ⚠️ **注意:** レイアウトブロックはテーマごとに配置されます。切り替えた後、以前のブロックには「現在のテーマでは表示されません」と表示されます。**レイアウトブロック**で配置し直してください。
 
@@ -190,4 +196,4 @@ simple-template/
 
 ---
 
-<sub>📅 **最終更新:** 2026-12-29 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-30 · ✍️ **作成者 (Author):** GP247</sub>

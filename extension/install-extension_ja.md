@@ -34,6 +34,10 @@ stateDiagram-v2
 2. **拡張機能**で `.zip` ファイルを選び、**ファイルをインポート**を押します。
 3. **確認**を押して権限を読み、**承認して有効化**または**却下**を選びます。
 
+![notice-plugin-1.0.0.zip を選んだ「パッケージをアップロード」と「ファイルをインポート」ボタン](./images/install-extension-upload_ja.png)
+
+![拡張機能の一覧。承認待ちの Shop notice に「確認」「却下」ボタン。その下は動作中の拡張機能で、「無効にする」「前のバージョンに戻す」「削除」ボタンがある](./images/install-extension-list_ja.png)
+
 **コマンドで行う場合**（パッケージのフォルダーまたは `.zip` ファイルが `~/my-extensions` にあるとき）
 
 ```sh
@@ -151,4 +155,4 @@ docker compose exec web s-cart gp247:ext-uninstall plugin ShopNotice
 
 ---
 
-<sub>📅 **最終更新:** 2026-12-29 · ✍️ **作成者 (Author):** GP247</sub>
+<sub>📅 **最終更新:** 2026-12-30 · ✍️ **作成者 (Author):** GP247</sub>

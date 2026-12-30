@@ -145,15 +145,19 @@ Follow [Create a key and sign a package](./sign-package.md). The first time, you
 2. On the row of the plugin, press **Review**. This page lists the permissions the plugin asks for.
 3. Press **Approve and activate**. The first approval also turns the plugin on.
 
+![The page Review ShopNotice 1.0.0: the plugin asks to add texts and to add blocks to storefront pages; below are the buttons Approve and activate, and Reject](./images/create-plugin-review_en.png)
+
 Open a product: the line "Want to know more about…" now shows at the bottom.
 
 ## Step 5 — Place the block on a page
 
 A block in `views/blocks` does not show until you choose a place for it:
 
-1. Open **Block layout** (`/gp247_admin/layout_block`).
-2. Under **Add layout**: give it a name, choose type `view`, position `top`, page `*` (all pages), text `shop_notice`.
+1. Open **Layout block** (`/gp247_admin/layout_block`).
+2. Under **Add layout**: give it a name, choose type `view` and position `top`, leave **All Page** ticked, choose text `shop_notice`.
 3. Press **Add new**, then open the home page.
+
+![The form Add layout filled in: name Shop notice, type view, position top, All Page ticked, text shop_notice, and the button Add new at the end](./images/create-plugin-block_en.png)
 
 > ⚠️ **Note:** a block is placed for the **theme in use**. After switching to another theme you place it again. The part below products (`views/hooks`) is not affected.
 
@@ -210,6 +214,10 @@ The plugin already works. This step releases version `1.1.0`: the shop owner edi
 5. Sign again and upload. The permissions changed, so the new version waits for your approval; meanwhile `1.0.0` keeps running.
 6. Open **Shop notice** in the menu of the admin area, type a sentence, press **Save**, and look at the home page again.
 
+![The settings screen Shop notice: a field for the text, a choice of colour and the button Save](./images/create-plugin-settings_en.png)
+
+![The home page of the shop: below the banners is a yellow notice with a bell, the sentence just typed and the phone number](./images/create-plugin-result_en.png)
+
 **Kinds of fields**
 
 | `type` | What the block gets |
@@ -263,7 +271,7 @@ The same goes for a mistyped field name in `plugin.config`.
 
 **Q1: I installed the plugin and turned it on, but I see no block.**
 
-→ Check in this order: is the block placed in **Block layout**; is it placed for the theme in use; does it have an error. Errors are written in the server log:
+→ Check in this order: is the block placed in **Layout block**; is it placed for the theme in use; does it have an error. Errors are written in the server log:
 `docker compose logs --since 10m web`, look for the key of the plugin.
 
 **Q2: The admin area shows `ext.ShopNotice.menu` instead of words.**
@@ -280,4 +288,4 @@ The same goes for a mistyped field name in `plugin.config`.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>

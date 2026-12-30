@@ -64,6 +64,8 @@ Các lệnh tạo khoá và ký không cần site đang chạy, cũng không c�
 2. Dán giá trị `publicKey` trong file `my-shop.public.json`, rồi đặt nhãn dễ nhớ.
 3. Nhập mật khẩu quản trị của chính bạn, rồi bấm **Thêm khoá**. Site hỏi lại mật khẩu để người ngồi vào máy bạn đang mở sẵn không thêm được khoá lạ.
 
+![Form Thêm khoá đã điền khoá công khai, nhãn và mật khẩu hiện tại, nút Thêm khoá ở góc phải](./images/sign-package-keys_vi.png)
+
 **Cách 2: bằng lệnh**, trong thư mục `deploy/docker` của site:
 
 ```sh
@@ -145,4 +147,4 @@ Gỡ gói rồi cài lại thì cấu hình đã lưu của gói được giữ.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>

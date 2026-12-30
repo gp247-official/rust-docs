@@ -79,7 +79,7 @@ Chép [layout.html](../examples/simple-template/views/layout.html) của gói m�
 | `{% include "common/meta_head.html" %}` | Tiêu đề, mô tả và dữ liệu cho máy tìm kiếm |
 | `{{ blocks.header }}`, `top`, `left`, `center`, `right`, `bottom`, `footer` | Chỗ đặt khối. Thiếu vị trí nào thì khối đặt ở đó không hiện |
 | `{% include "common/notice.html" %}` | Thông báo như "đã thêm vào giỏ" |
-| `asset('gp247-components.css')` | CSS cơ bản cho những trang bạn chưa làm |
+| `asset('gp247-components.css')` | CSS cơ bản cho những trang bạn chưa làm. Đổi màu, bo góc bằng các biến ở đầu file, như `--gp247-color-primary`, `--gp247-radius` |
 
 `{% include %}` lấy file của bạn trước, không có thì lấy file có sẵn. Muốn thay menu, chỉ cần tạo `views/common/menu.html` trong gói.
 
@@ -123,6 +123,12 @@ Giá trị chủ site đã chọn nằm ở `theme.options`:
 3. Mở **Tuỳ chỉnh giao diện** (`/gp247_admin/theme`), bấm **Dùng cho cửa hàng này** ở giao diện của bạn.
 4. Cũng ở màn đó, mở giao diện của bạn để đổi màu.
 5. Mở lần lượt trang chủ, một sản phẩm, giỏ hàng, thanh toán, đăng nhập và một địa chỉ không tồn tại.
+
+![Màn Tuỳ chỉnh giao diện: GP247Front đang dùng, bên cạnh là Simple shop với nút Dùng cho cửa hàng này](./images/create-template-choose_vi.png)
+
+![Tuỳ chỉnh Simple shop 1.0.0: ô Màu chính với giá trị mặc định #0f766e và nút Lưu lại](./images/create-template-options_vi.png)
+
+![Trang chủ với giao diện mẫu: thanh trên màu xanh, tên cửa hàng ở giữa và hàng sản phẩm mới](./images/create-template-result_vi.png)
 
 > ⚠️ **Lưu ý:** khối bố cục được đặt cho từng giao diện. Sau khi đổi, các khối cũ ghi "không hiển thị với giao diện hiện tại"; đặt lại ở **Khối bố cục**.
 
@@ -190,4 +196,4 @@ Mọi form `POST` phải có `{{ csrf_field() }}`. Thiếu thì form bị từ c
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>

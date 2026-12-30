@@ -34,6 +34,10 @@ The commands below are for Docker, run in `deploy/docker`. Without Docker, go to
 2. Under **Extensions**, choose the `.zip` file and press **Import file**.
 3. Press **Review**, read the permissions, then **Approve and activate** or **Reject**.
 
+![Upload package with the file notice-plugin-1.0.0.zip chosen and the button Import file](./images/install-extension-upload_en.png)
+
+![The list of extensions: Shop notice waits for approval, with the buttons Review and Reject; the rows below are running, with the buttons Disable, Back to previous version and Remove](./images/install-extension-list_en.png)
+
 **With commands**, when the package folder (or `.zip` file) is in `~/my-extensions`:
 
 ```sh
@@ -143,7 +147,7 @@ Errors of external services (`service_…`): see the [page about external servic
 
 **Q2: I installed a plugin but the shop looks the same.**
 
-→ If the plugin has a block, place it in **Block layout**. A theme has to be chosen in **Customize theme**.
+→ If the plugin has a block, place it in **Layout block**. A theme has to be chosen in **Customize theme**.
 
 **Q3: Can I also delete the settings of a plugin for good?**
 
@@ -151,4 +155,4 @@ Errors of external services (`service_…`): see the [page about external servic
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>

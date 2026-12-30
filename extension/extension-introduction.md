@@ -59,7 +59,7 @@ Every extension has a key of its own, written in `configKey`. Choose it with car
 
 **Q1: I cannot program. What can I make?**
 
-→ If you know HTML and CSS, you can make themes and declarative plugins. If all you need is one line of notice, you do not need a plugin: open **Block layout** in the admin area
+→ If you know HTML and CSS, you can make themes and declarative plugins. If all you need is one line of notice, you do not need a plugin: open **Layout block** in the admin area
 and add a block of type `html`.
 
 **Q2: Do plugins of the PHP edition of S-Cart work here?**
@@ -78,4 +78,4 @@ sentence in your own theme, use the options of the theme.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>

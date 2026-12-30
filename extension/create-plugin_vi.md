@@ -144,6 +144,8 @@ Làm theo [Tạo khoá và ký gói](./sign-package_vi.md). Lần đầu phải 
 2. Ở dòng của plugin, bấm **Xem xét**. Trang này liệt kê các quyền plugin xin.
 3. Bấm **Duyệt và kích hoạt**. Lần đầu duyệt thì plugin được bật luôn.
 
+![Trang xem xét ShopNotice 1.0.0: hai quyền plugin xin là thêm văn bản và thêm khối vào trang cửa hàng, dưới là nút Duyệt và kích hoạt, Từ chối](./images/create-plugin-review_vi.png)
+
 Mở một trang sản phẩm: dòng chữ "Want to know more about…" đã hiện ở dưới.
 
 ## Bước 5 — Đặt khối lên trang
@@ -151,8 +153,10 @@ Mở một trang sản phẩm: dòng chữ "Want to know more about…" đã hi�
 Khối trong `views/blocks` chưa hiện cho tới khi bạn chọn chỗ:
 
 1. Mở **Khối bố cục** (`/gp247_admin/layout_block`).
-2. Trong **Tạo bố cục**: đặt tên, chọn loại `view`, vị trí `top`, trang `*` (tất cả), nội dung `shop_notice`.
+2. Trong **Tạo bố cục**: đặt tên, chọn loại `view`, vị trí `top`, để dấu ở **Tất cả trang**, chọn nội dung `shop_notice`.
 3. Bấm **Thêm mới**, rồi mở trang chủ.
+
+![Form Tạo bố cục đã điền: tên Thông báo cửa hàng, loại view, vị trí top, đánh dấu Tất cả trang, nội dung shop_notice, nút Thêm mới ở cuối](./images/create-plugin-block_vi.png)
 
 > ⚠️ **Lưu ý:** khối đặt cho **giao diện đang dùng**. Đổi sang giao diện khác thì phải đặt lại. Phần gắn dưới sản phẩm (`views/hooks`) thì không bị.
 
@@ -208,6 +212,10 @@ Tới đây plugin đã chạy. Bước này ra bản `1.1.0`: chủ site tự s
 
 5. Ký lại rồi tải lên. Quyền đã đổi nên bản mới chờ bạn duyệt; trong lúc chờ, bản `1.0.0` vẫn chạy.
 6. Mở mục **Thông báo của cửa hàng** trong menu của trang quản trị, nhập một câu, bấm **Lưu lại**, rồi xem lại trang chủ.
+
+![Màn cấu hình Thông báo của cửa hàng: ô nội dung thông báo, ô chọn màu và nút Lưu lại](./images/create-plugin-settings_vi.png)
+
+![Trang chủ cửa hàng, dưới banner là dòng thông báo nền vàng có hình chuông, câu vừa nhập và số điện thoại](./images/create-plugin-result_vi.png)
 
 **Các kiểu trường**
 
@@ -280,4 +288,4 @@ màn cấu hình, như ở Bước 6.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-29 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>

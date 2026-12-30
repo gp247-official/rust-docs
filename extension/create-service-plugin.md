@@ -108,12 +108,16 @@ These steps run the service next to a test site installed with Docker, on the pr
 4. Open the shop, put an item in the cart and go to the delivery step: there is a new line "Standard delivery". If it is missing, open the
    **Shipping** screen (`/gp247_admin/config/shipping`) and check that delivery is turned on.
 
+![The Delivery step of the checkout: Standard delivery of the sample service at 3.50 USD, estimated 2–4 days, above the built-in method](./images/create-service-plugin-checkout_en.png)
+
 **You can also register in the admin area:**
 
 1. Open **Extensions**, go to **Register an external service**, and enter the service URL and the shared key.
 2. Enter your own sign-in password. The site asks again because the service receives data of the shop.
 3. When the service runs on the private network of the server, tick the box for that. Press **Register**.
 4. The service shows in the list below, with the capabilities and permissions waiting for approval. Read them carefully, then press **Approve and activate**.
+
+![The form Register an external service filled in with the service URL, the shared key and your own password; below are the box for a private network and the button Register](./images/create-service-plugin-register_en.png)
 
 After several wrong passwords you have to wait: six tries a minute are allowed.
 
@@ -306,4 +310,4 @@ that same service does not answer there, the old address stays.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-29 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>
