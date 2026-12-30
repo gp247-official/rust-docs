@@ -180,7 +180,7 @@ docker compose exec web s-cart gp247:ext-enable plugin PayAtStore
 
 Open the shop and place a test order: the new method is there at the payment step.
 
-While you are writing, running S-Cart on your own computer is faster than building an image. `docs/development.en.md` in the source code explains how.
+While you are writing, running S-Cart on your own computer is faster than building an image. `docs/development.md` in the source code explains how.
 
 ## Keep your changes when S-Cart is updated
 
