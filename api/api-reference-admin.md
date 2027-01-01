@@ -185,7 +185,7 @@ curl -X POST "https://shop.example.com/api/v2/core/refresh" \
 }
 ```
 
-**Errors**: [`validation_failed`](./api-troubleshooting.md#validation_failed) · [`refresh_token_invalid`](./api-troubleshooting.md#refresh_token_invalid) · [`refresh_token_reused`](./api-troubleshooting.md#refresh_token_reused) · [`refresh_in_progress`](./api-troubleshooting.md#refresh_in_progress) · [`unauthenticated`](./api-troubleshooting.md#unauthenticated)
+**Errors**: [`validation_failed`](./api-troubleshooting.md#validation_failed) · [`refresh_token_invalid`](./api-troubleshooting.md#refresh_token_invalid) · [`refresh_token_reused`](./api-troubleshooting.md#refresh_token_reused) · [`refresh_in_progress`](./api-troubleshooting.md#refresh_in_progress) · [`unauthenticated`](./api-troubleshooting.md#unauthenticated) · [`password_change_required`](./api-troubleshooting.md#password_change_required)
 
 ### List admin sessions — `GET /api/v2/core/sessions`
 

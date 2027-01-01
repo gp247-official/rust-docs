@@ -185,7 +185,7 @@ curl -X POST "https://shop.example.com/api/v2/core/refresh" \
 }
 ```
 
-**Lỗi**: [`validation_failed`](./api-troubleshooting_vi.md#validation_failed) · [`refresh_token_invalid`](./api-troubleshooting_vi.md#refresh_token_invalid) · [`refresh_token_reused`](./api-troubleshooting_vi.md#refresh_token_reused) · [`refresh_in_progress`](./api-troubleshooting_vi.md#refresh_in_progress) · [`unauthenticated`](./api-troubleshooting_vi.md#unauthenticated)
+**Lỗi**: [`validation_failed`](./api-troubleshooting_vi.md#validation_failed) · [`refresh_token_invalid`](./api-troubleshooting_vi.md#refresh_token_invalid) · [`refresh_token_reused`](./api-troubleshooting_vi.md#refresh_token_reused) · [`refresh_in_progress`](./api-troubleshooting_vi.md#refresh_in_progress) · [`unauthenticated`](./api-troubleshooting_vi.md#unauthenticated) · [`password_change_required`](./api-troubleshooting_vi.md#password_change_required)
 
 ### Danh sách phiên của quản trị viên — `GET /api/v2/core/sessions`
 

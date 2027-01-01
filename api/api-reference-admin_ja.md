@@ -185,7 +185,7 @@ curl -X POST "https://shop.example.com/api/v2/core/refresh" \
 }
 ```
 
-**エラー**: [`validation_failed`](./api-troubleshooting_ja.md#validation_failed) · [`refresh_token_invalid`](./api-troubleshooting_ja.md#refresh_token_invalid) · [`refresh_token_reused`](./api-troubleshooting_ja.md#refresh_token_reused) · [`refresh_in_progress`](./api-troubleshooting_ja.md#refresh_in_progress) · [`unauthenticated`](./api-troubleshooting_ja.md#unauthenticated)
+**エラー**: [`validation_failed`](./api-troubleshooting_ja.md#validation_failed) · [`refresh_token_invalid`](./api-troubleshooting_ja.md#refresh_token_invalid) · [`refresh_token_reused`](./api-troubleshooting_ja.md#refresh_token_reused) · [`refresh_in_progress`](./api-troubleshooting_ja.md#refresh_in_progress) · [`unauthenticated`](./api-troubleshooting_ja.md#unauthenticated) · [`password_change_required`](./api-troubleshooting_ja.md#password_change_required)
 
 ### 管理者のセッション一覧 — `GET /api/v2/core/sessions`
 
