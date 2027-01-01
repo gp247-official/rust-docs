@@ -180,7 +180,7 @@ docker compose exec web s-cart gp247:ext-enable plugin PayAtStore
 
 Mở cửa hàng, đặt thử một đơn: phương thức mới có ở bước thanh toán.
 
-Khi đang viết, chạy S-Cart trên máy bạn sẽ nhanh hơn build image. Cách chạy nằm trong `docs/development.vi.md` của mã nguồn.
+Khi đang viết, chạy S-Cart trên máy bạn sẽ nhanh hơn build image. Cách chạy nằm trong `docs/development_vi.md` của mã nguồn.
 
 ## Giữ thay đổi của bạn khi cập nhật S-Cart
 

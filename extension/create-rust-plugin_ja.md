@@ -180,7 +180,7 @@ docker compose exec web s-cart gp247:ext-enable plugin PayAtStore
 
 ショップを開いてテスト注文をすると、支払い方法の選択に新しい方法が表示されます。
 
-開発中は、イメージをビルドするより、手元のパソコンで S-Cart を動かすほうが速く進みます。方法はソースコードの `docs/development.en.md` にあります。
+開発中は、イメージをビルドするより、手元のパソコンで S-Cart を動かすほうが速く進みます。方法はソースコードの `docs/development.md` にあります。
 
 ## S-Cart の更新後も変更を保つ
 
