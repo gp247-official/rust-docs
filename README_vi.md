@@ -20,6 +20,20 @@ lập trình viên.
 | [Viết plugin bằng Rust](./extension/create-rust-plugin_vi.md) | Thêm mã vào S-Cart, build, giữ thay đổi khi cập nhật | 2026-12-29 |
 | [Cài, cập nhật và gỡ tiện ích](./extension/install-extension_vi.md) | Cài, duyệt quyền, quay lại bản trước; bảng tra lỗi khi gói bị từ chối | 2026-12-30 |
 
+### Kết nối phần mềm khác
+
+| Tài liệu | Mô tả ngắn | Cập nhật lần cuối |
+| --- | --- | --- |
+| [API: bắt đầu nhanh](./api/api-quickstart_vi.md) | Ba lần gọi API đầu tiên: xem sản phẩm, đơn của khách, đơn của cửa hàng | 2027-01-01 |
+| [API: khái niệm cần biết](./api/api-concepts_vi.md) | Hai nhóm API, công tắc, khoá riêng cho ứng dụng, quyền của token | 2027-01-01 |
+| [API: giỏ hàng và đặt đơn](./api/api-order_vi.md) | Làm app bán hàng: giỏ, giao hàng, thanh toán, đặt đơn một lần duy nhất | 2027-01-01 |
+| [API: đồng bộ với ERP](./api/api-sync_vi.md) | Lấy thay đổi, nhận webhook, ghi trạng thái đơn, giá và tồn kho | 2027-01-01 |
+| [API: xử lý sự cố](./api/api-troubleshooting_vi.md) | Tra theo triệu chứng và theo mã lỗi | 2027-01-01 |
+| [Tra cứu API: cửa hàng](./api/api-reference-front_vi.md) | Mọi địa chỉ dành cho khách mua, kèm ví dụ | 2027-01-01 |
+| [Tra cứu API: quản trị](./api/api-reference-admin_vi.md) | Mọi địa chỉ dành cho phần mềm quản lý, kèm ví dụ | 2027-01-01 |
+| [Cho AI agent làm việc với cửa hàng (MCP)](./mcp/mcp-quickstart_vi.md) | Bật MCP, tạo token, nối Claude, Cursor, VS Code | 2027-01-01 |
+| [Công cụ MCP](./mcp/mcp-tools_vi.md) | Agent xem và sửa được gì, xem trước rồi mới đồng ý | 2027-01-01 |
+
 ### Gói mẫu
 
 | Mẫu | Dùng để học |
@@ -30,4 +44,4 @@ lập trình viên.
 
 ---
 
-<sub>📅 **Cập nhật lần cuối:** 2026-12-30 · ✍️ **Tác giả (Author):** GP247</sub>
+<sub>📅 **Cập nhật lần cuối:** 2027-01-01 · ✍️ **Tác giả (Author):** GP247</sub>

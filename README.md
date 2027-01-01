@@ -20,6 +20,20 @@ developers.
 | [Write a plugin in Rust](./extension/create-rust-plugin.md) | Add code to S-Cart, build it, keep your changes through updates | 2026-12-29 |
 | [Install, update and remove extensions](./extension/install-extension.md) | Install, approve permissions, go back a version; a table of errors for refused packages | 2026-12-30 |
 
+### Connect other software
+
+| Document | In short | Last updated |
+| --- | --- | --- |
+| [API: quick start](./api/api-quickstart.md) | Your first three calls: products, a customer's orders, the shop's orders | 2027-01-01 |
+| [API: concepts](./api/api-concepts.md) | The two groups, the switches, a key for each application, what a token may do | 2027-01-01 |
+| [API: cart and orders](./api/api-order.md) | Build a shopping app: cart, delivery, payment, each order placed only once | 2027-01-01 |
+| [API: sync with an ERP](./api/api-sync.md) | Fetch changes, receive webhooks, write order statuses, prices and stock | 2027-01-01 |
+| [API: troubleshooting](./api/api-troubleshooting.md) | Look up by symptom and by error code | 2027-01-01 |
+| [API reference: storefront](./api/api-reference-front.md) | Every address for shoppers, with examples | 2027-01-01 |
+| [API reference: admin](./api/api-reference-admin.md) | Every address for back-office software, with examples | 2027-01-01 |
+| [Let an AI agent work with your shop (MCP)](./mcp/mcp-quickstart.md) | Turn MCP on, create a token, connect Claude, Cursor or VS Code | 2027-01-01 |
+| [MCP tools](./mcp/mcp-tools.md) | What an agent can see and change; preview first, then agree | 2027-01-01 |
+
 ### Sample packages
 
 | Sample | What it teaches |
@@ -30,4 +44,4 @@ developers.
 
 ---
 
-<sub>📅 **Last updated:** 2026-12-30 · ✍️ **Author:** GP247</sub>
+<sub>📅 **Last updated:** 2027-01-01 · ✍️ **Author:** GP247</sub>
